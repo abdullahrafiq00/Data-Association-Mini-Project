@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+    <div class="w-full min-h-screen bg-zinc-900 flex items-center justify-center p-6">
+        <div class="w-full max-w-md bg-zinc-800 p-8 rounded-2xl shadow-lg">
+            <h1 class="text-2xl font-bold text-white mb-6 text-center">Hello <%= user.name %> 👋</h1>
+
+            <!-- Post Form -->
+            <form action="/create-post" method="post" class="space-y-4">
+                <label for="post" class="block text-gray-300 font-medium">Write your post:</label>
+                <textarea id="post" rows="4"
+                    class="w-full p-3 rounded-lg bg-zinc-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="What's on your mind?" name="content"></textarea>
+
+                <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+                    Create Post
+                </button>
+            </form>
+
+            <!-- Posts Section -->
+            <div class="mt-8 space-y-4">
+                <h2 class="text-xl font-semibold text-white">Your Posts</h2>
+
+                <!-- POSTS -->
+                <div class="bg-zinc-700 p-4 rounded-lg shadow space-y-4">
+                    <% user.posts.forEach(function(post){ %>
+                        <div class="bg-zinc-800 p-4 rounded-lg shadow">
+                            <p class="text-gray-200 mb-2">
+                                <%= post.content %>
+                            </p>
+                            <span class="block text-sm text-gray-400">
+                                <%= post.date.toDateString() %>
+                            </span>
+                            <span class="block text-sm text-gray-400 mb-2">
+                                <%= user.name %>
+                            </span>
+                            <small class="text-white"><%= post.likes.length %> Likes</small>
+                            <div class="btns flex gap-8">
+                                <a href="/like/<%= post._id %>" class="text-blue-500 hover:underline">
+                                    <%= post.likes.indexOf(user._id) ? "Like" : "UnLike" %>
+                                </a>
+                                <a href="/edit/<%= post._id %>" class="text-blue-500 hover:underline">Edit</a>
+                            </div>
+                        </div>
+                        <% }) %>
+                </div>
+                <!-- POSTS END -->
+
+
+                <!-- Logout Button -->
+                <form action="/logout" method="post" class="mt-6">
+                    <button type="submit"
+                        class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+</body>
+
+</html>

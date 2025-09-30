@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+
+<body>
+    <div class="w-full min-h-screen bg-zinc-900 flex items-center justify-center p-6">
+        <div class="w-full max-w-md bg-zinc-800 p-8 rounded-2xl shadow-lg">
+            <h1 class="text-2xl font-bold text-white mb-6 text-center">Login</h1>
+            <form action="/login" method="post" class="space-y-4">
+
+                <input
+                    class="w-full px-4 py-2 rounded-lg bg-transparent border border-zinc-600 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 transition"
+                    type="email" placeholder="Email" name="email">
+
+                <input
+                    class="w-full px-4 py-2 rounded-lg bg-transparent border border-zinc-600 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 transition"
+                    type="password" placeholder="Password" name="password">
+
+                <input type="submit"
+                    class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
+                    value="Login">
+
+                <p class="text-gray-400 text-sm text-center mt-4">
+                    Don't have an account?
+                    <a href="/" class="text-blue-500 hover:underline">Create one</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</body>
+
+</html>
